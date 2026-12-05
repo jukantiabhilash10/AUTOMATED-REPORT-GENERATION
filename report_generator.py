@@ -58,6 +58,6 @@ if __name__ == "__main__":
         summary = analyze_data(df)
         generate_pdf_report(summary, output_file)
     except FileNotFoundError:
-        print("Error: ai_data.csv not found. Please make sure the file exists in the same directory.")
+        print("Error: data.csv not found. Please make sure the file exists in the same directory.")
     except Exception as e:
         print(f"An error occurred: {e}")
