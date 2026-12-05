@@ -1,44 +1,41 @@
-# 📊 AUTOMATED REPORT GENERATION  
+# Automated Report Generation
 
-### 🏢 Company: CODTECH IT SOLUTIONS  
-### 👨‍💻 Intern Name: JUKANTI ABHILASH  
-### 🆔 Intern ID: CT08RXS  
-### 💻 Domain: Python Programming  
-### 📅 Batch Duration: February 10th, 2025 – March 10th, 2025  
-### 🧑‍🏫 Mentor: Neela Santhosh  
+Reads a CSV file about AI application areas and produces a formatted PDF report.
 
----
+## Features
 
-## 🚀 Project Overview  
+- Loads topics, descriptions and impact scores from `data.csv`
+- Calculates the number of topics and the average impact score
+- Writes a PDF listing the key areas and their descriptions
 
-The **AI Report Generation** project automates the creation of structured reports using **AI-related data**.  
-It reads raw data from a **CSV file**, processes key insights, and generates a **PDF report** summarizing AI topics, impact scores, and descriptions.  
+## Technologies
 
-This project helps in **efficiency**, **data accuracy**, and **consistent formatting** of reports.  
+Python 3, Pandas, FPDF
 
----
+## Input format
 
-## 🛠️ Features  
+| Column | Meaning |
+|---|---|
+| `Topic` | Application area |
+| `Description` | One-line explanation |
+| `Impact Score` | Numeric score |
 
-✅ Reads AI-related data from a **CSV file**  
-✅ **Analyzes** AI topics, impact scores, and key areas  
-✅ **Generates a structured PDF report** with insights  
-✅ **Includes AI descriptions** and graphical representations  
-✅ **Automates report creation** for easy data interpretation  
+## How to run
 
----
+```bash
+git clone https://github.com/jukantiabhilash10/AUTOMATED-REPORT-GENERATION.git
+cd AUTOMATED-REPORT-GENERATION
+pip install -r requirements.txt
+python report_generator.py
+```
 
-## 🎯 Benefits  
+## Output
 
-🔹 **Time-Saving** – Automates report generation, reducing manual effort.  
-🔹 **Accuracy & Consistency** – Eliminates human errors and ensures standardized reports.  
-🔹 **Data-Driven Insights** – Extracts meaningful AI-related insights from raw data.  
-🔹 **Professional Presentation** – Generates well-structured PDF reports for easy readability.  
-🔹 **Customizable** – Allows modifications for different AI-related datasets.  
-🔹 **Scalable** – Can be extended for various industries, including **finance, healthcare, and business analytics**.  
+[AI_Report.pdf](AI_Report.pdf). After saving, the script also tries to open the file in VS Code if the `code` command is available.
 
----
+## Internship details
 
-## OUTPUT 
-   above uploaded as AI_Report.pdf 
+Built during a Python Programming internship at **CODTECH IT Solutions** (10 February to 10 March 2025).
 
+- Intern: Jukanti Abhilash (ID: CT08RXS)
+- Mentor: Neela Santhosh
