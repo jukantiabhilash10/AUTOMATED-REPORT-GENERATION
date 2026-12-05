@@ -1,4 +1,9 @@
 import os
+import tempfile
+
+import matplotlib
+matplotlib.use("Agg")  # draw charts without opening a window
+import matplotlib.pyplot as plt
 import pandas as pd
 from fpdf import FPDF
 
@@ -12,8 +17,21 @@ def analyze_data(df):
         'Total AI Topics': len(df),
         'Average Impact Score': df['Impact Score'].mean(),
         'Key Areas': df['Topic'].tolist(),
-        'Descriptions': dict(zip(df['Topic'], df['Description']))
+        'Descriptions': dict(zip(df['Topic'], df['Description'])),
+        'Scores': dict(zip(df['Topic'], df['Impact Score']))
     }
+
+def create_chart(scores, chart_file):
+    """Saves a bar chart of impact scores as an image."""
+    ordered = sorted(scores.items(), key=lambda item: item[1])
+    plt.figure(figsize=(8, 4.5))
+    plt.barh([topic for topic, _ in ordered], [score for _, score in ordered])
+    plt.xlim(0, 10)
+    plt.xlabel("Impact Score")
+    plt.title("Impact Score by Topic")
+    plt.tight_layout()
+    plt.savefig(chart_file, dpi=150)
+    plt.close()
 
 def generate_pdf_report(summary, output_file):
     """Generates a PDF report on the Importance of AI using FPDF."""
@@ -42,12 +60,16 @@ def generate_pdf_report(summary, output_file):
     pdf.set_font("Arial", size=12)
 
     for topic, desc in summary['Descriptions'].items():
-        pdf.cell(200, 10, f"{topic}: {desc}", ln=True)
-        pdf.ln(5)
+        pdf.multi_cell(0, 8, f"{topic}: {desc}")
+        pdf.ln(3)
+
+    chart_file = os.path.join(tempfile.gettempdir(), "impact_chart.png")
+    create_chart(summary['Scores'], chart_file)
+    pdf.add_page()
+    pdf.image(chart_file, x=10, w=190)
 
     pdf.output(output_file)
     print(f"Report generated: {output_file}")
-    os.system(f'code "{output_file}"')  # Open in VS Code
 
 if __name__ == "__main__":
     file_path = "data.csv"  # Input CSV file with AI-related topics

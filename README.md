@@ -7,10 +7,11 @@ Reads a CSV file about AI application areas and produces a formatted PDF report.
 - Loads topics, descriptions and impact scores from `data.csv`
 - Calculates the number of topics and the average impact score
 - Writes a PDF listing the key areas and their descriptions
+- Adds a bar chart comparing impact scores
 
 ## Technologies
 
-Python 3, Pandas, FPDF
+Python 3, Pandas, Matplotlib, FPDF
 
 ## Input format
 
@@ -31,7 +32,7 @@ python report_generator.py
 
 ## Output
 
-[AI_Report.pdf](AI_Report.pdf). After saving, the script also tries to open the file in VS Code if the `code` command is available.
+[AI_Report.pdf](AI_Report.pdf).
 
 ## Internship details
 
